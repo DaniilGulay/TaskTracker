@@ -1,0 +1,194 @@
+:root {
+    --app-bg: #f0f4f8;
+    --app-primary: #4f46e5;
+    --app-primary-hover: #4338ca;
+    --app-header-bg: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --app-card-radius: 1rem;
+    --app-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+}
+
+body {
+    background: var(--app-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: 100vh;
+    padding-bottom: 5rem;
+}
+
+.app-header {
+    background: var(--app-header-bg);
+    color: #fff;
+    padding: 1.75rem 0 2rem;
+    margin-bottom: -0.75rem;
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.25);
+}
+
+.app-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.app-subtitle {
+    opacity: 0.85;
+    font-size: 0.95rem;
+}
+
+.filter-bar .form-label {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+}
+
+.filter-bar .form-select {
+    min-width: 10rem;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.tasks-card {
+    border-radius: var(--app-card-radius);
+    box-shadow: var(--app-shadow);
+    overflow: hidden;
+    margin-top: 1.5rem;
+}
+
+.tasks-card-header {
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+}
+
+.tasks-count {
+    background: var(--app-primary);
+    font-weight: 500;
+}
+
+.tasks-table thead th {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e2e8f0;
+    padding-top: 0.875rem;
+    padding-bottom: 0.875rem;
+}
+
+.tasks-table tbody td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    border-color: #f1f5f9;
+}
+
+.tasks-table tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.tasks-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.task-title-cell {
+    font-weight: 500;
+    color: #1e293b;
+}
+
+.status-badge {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.35em 0.75em;
+    border-radius: 2rem;
+}
+
+.status-new { background: #e0e7ff; color: #3730a3; }
+.status-in_progress { background: #fef3c7; color: #b45309; }
+.status-done { background: #d1fae5; color: #047857; }
+.status-cancelled { background: #f1f5f9; color: #64748b; }
+
+.btn-details {
+    border-radius: 2rem;
+    padding: 0.35rem 1rem;
+    font-size: 0.875rem;
+}
+
+.fab-btn {
+    position: fixed;
+    right: 1.75rem;
+    bottom: 1.75rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    border: none;
+    background: var(--app-primary);
+    color: #fff;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    z-index: 1040;
+}
+
+.fab-btn:hover {
+    background: var(--app-primary-hover);
+    transform: scale(1.06);
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.5);
+    color: #fff;
+}
+
+.fab-btn:active {
+    transform: scale(0.98);
+}
+
+#alert-placeholder .alert {
+    margin-bottom: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: var(--app-shadow);
+}
+
+.modal-content {
+    border-radius: 1rem;
+}
+
+.detail-preview .detail-title {
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: var(--app-primary);
+    border-color: var(--app-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--app-primary-hover);
+    border-color: var(--app-primary-hover);
+}
+
+.empty-state {
+    padding: 3rem 1rem;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 576px) {
+    .fab-btn {
+        right: 1rem;
+        bottom: 1rem;
+    }
+
+    .app-header {
+        padding: 1.25rem 0 1.5rem;
+    }
+}

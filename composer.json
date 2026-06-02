@@ -1,0 +1,16 @@
+{
+    "name": "task-tracker/app",
+    "description": "Internal task tracking API",
+    "type": "project",
+    "require": {
+        "php": "^8.3",
+        "slim/slim": "^4.14",
+        "slim/psr7": "^1.7",
+        "respect/validation": "^2.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    }
+}

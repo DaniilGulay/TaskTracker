@@ -1,0 +1,63 @@
+name: task-tracker
+
+services:
+  app:
+    build:
+      context: docker/app
+    container_name: task-tracker-app
+    volumes:
+      - ./:/var/www/task-tracker.local
+      - ./docker/app/local.ini:/usr/local/etc/php/conf.d/local.ini
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: task_tracker
+      DB_USER: task_tracker
+      DB_PASSWORD: secret
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
+
+  nginx:
+    build:
+      context: ./docker/nginx
+    volumes:
+      - ./:/var/www/task-tracker.local
+      - ./docker/nginx/default.conf:/etc/nginx/nginx.conf
+      - ./docker/nginx/sites-available:/etc/nginx/sites-available
+      - ./docker/nginx/log:/var/log/nginx
+    ports:
+      - "80:80"
+    networks:
+      - app-network
+
+  db:
+    image: mysql:8.0
+    container_name: task-tracker-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: task_tracker
+      MYSQL_USER: task_tracker
+      MYSQL_PASSWORD: secret
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - app-network
+
+
+volumes:
+  db_data:
+
+networks:
+  app-network:
+    driver: bridge
